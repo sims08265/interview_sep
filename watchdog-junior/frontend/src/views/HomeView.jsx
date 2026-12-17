@@ -7,7 +7,7 @@ import MonitorTable from '../components/MonitorTable';
  * avec les données fournies par le Layout.
  */
 export default function HomeView() {
-  const { monitors, refresh } = useOutletContext();
+  const { monitors, error, refresh } = useOutletContext();
   const upCount = monitors?.filter((m) => m.status === 'up').length ?? 0;
 
   return (
@@ -21,7 +21,12 @@ export default function HomeView() {
         )}
       </div>
 
-      {monitors ? <MonitorTable monitors={monitors} /> : <p className="muted">Chargement…</p>}
+      {monitors && <MonitorTable monitors={monitors} />}
+      {!monitors && (
+        <p className="muted">
+          {error ? 'Liste indisponible tant que le backend ne répond pas.' : 'Chargement…'}
+        </p>
+      )}
 
       <h2>Ajouter un site</h2>
       <AddMonitorForm onCreated={refresh} />
