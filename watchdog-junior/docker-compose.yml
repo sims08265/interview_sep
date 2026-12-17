@@ -18,7 +18,7 @@ services:
         # frontend : l'URL est donc localhost:3000, et non backend:3000.
         VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
     ports:
-      - "8080:80"
+      - "8080:8080"
     depends_on:
       - backend
     restart: unless-stopped

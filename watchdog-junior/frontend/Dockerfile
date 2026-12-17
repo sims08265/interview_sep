@@ -20,7 +20,8 @@ ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 # ---- Étape 2 : service des fichiers statiques ----
-FROM nginx:alpine
+# Variante officielle de nginx qui tourne sans les droits root (écoute sur 8080).
+FROM nginxinc/nginx-unprivileged:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80
+EXPOSE 8080
