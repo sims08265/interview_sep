@@ -223,6 +223,15 @@ tr.clickable {
   cursor: pointer;
 }
 
+td a {
+  text-decoration: none;
+}
+
+td a:hover,
+td a:focus-visible {
+  text-decoration: underline;
+}
+
 td.num,
 th.num {
   text-align: right;
