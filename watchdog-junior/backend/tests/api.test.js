@@ -65,5 +65,6 @@ describe('API Watchdog', () => {
     expect(res.body).toHaveProperty('global');
     expect(res.body).toHaveProperty('monitors');
     expect(Array.isArray(res.body.monitors)).toBe(true);
+    expect(typeof res.body.global.avgResponseMs).toBe('number');
   });
 });
