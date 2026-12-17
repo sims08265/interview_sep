@@ -1,0 +1,39 @@
+# Dépendances
+# (les package-lock.json sont versionnés : `npm ci` en a besoin, notamment dans Docker)
+node_modules/
+
+# Base de données SQLite locale
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+watchdog.db
+
+# Variables d'environnement et secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Builds et artefacts de compilation (Frontend / TypeScript)
+dist/
+build/
+.vite/
+coverage/
+
+# Logs et fichiers temporaires
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+
+# Fichiers système et éditeurs (Windows / macOS / Linux / VS Code)
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
