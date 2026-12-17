@@ -1,0 +1,27 @@
+# Lancement : docker compose up --build
+# Interface : http://localhost:8080 · API : http://localhost:3000
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    volumes:
+      # La base SQLite est dans un volume nommé : l'historique survit à « docker compose down ».
+      - watchdog-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # C'est le navigateur de l'utilisateur qui appelle l'API, pas le conteneur
+        # frontend : l'URL est donc localhost:3000, et non backend:3000.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  watchdog-data:

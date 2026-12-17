@@ -25,9 +25,9 @@ export function formatDateTime(value) {
   return date ? date.toLocaleString('fr-FR') : '—';
 }
 
-/** « 312 ms », ou « — » si la valeur est absente. */
+/** « 312 ms », « 1 104 ms », ou « — » si la valeur est absente. */
 export function formatMs(ms) {
-  return typeof ms === 'number' && Number.isFinite(ms) ? `${Math.round(ms)} ms` : '—';
+  return typeof ms === 'number' && Number.isFinite(ms) ? `${numberFr.format(Math.round(ms))} ms` : '—';
 }
 
 /** « 99,5 % », ou « — » si la valeur est absente. */
