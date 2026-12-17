@@ -3,8 +3,7 @@ import AddMonitorForm from '../components/AddMonitorForm';
 import MonitorTable from '../components/MonitorTable';
 
 /**
- * Page d'accueil (/) : sans état propre, elle assemble les composants
- * avec les données fournies par le Layout.
+ * Page d'accueil (/).
  */
 export default function HomeView() {
   const { monitors, error, refresh } = useOutletContext();

@@ -1,14 +1,5 @@
-/**
- * Seule porte d'entrée vers le backend : les composants n'appellent jamais
- * fetch directement. Si l'URL ou le format des erreurs change, tout se
- * modifie ici.
- *
- * VITE_API_URL est injectée par Vite au moment du build (voir le Dockerfile
- * du frontend) ; en développement, on vise le backend local.
- */
 const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '');
 
-// Au-delà, on considère le backend comme injoignable plutôt que d'attendre indéfiniment.
 const REQUEST_TIMEOUT_MS = 8000;
 
 /**

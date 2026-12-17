@@ -6,12 +6,7 @@ import { detectNewOutages, statusesById } from '../utils/alerts';
 import { playAlertSound, unlockSound } from '../utils/sound';
 
 /**
- * Coque de l'application : en-tête, navigation, bandeaux, et page courante.
- *
- * C'est le Layout qui récupère la liste des sites (toutes les 10 s) et la transmet
- * aux pages via <Outlet context>. Les pages la lisent avec useOutletContext()
- * au lieu de refaire chacune le même appel. Comme il reste affiché sur toutes les
- * pages, c'est aussi lui qui détecte les pannes et affiche les alertes.
+ *  en-tête, navigation, bandeaux, et page courante.
  */
 export default function Layout() {
   // null tant que le premier chargement n'a pas abouti (≠ liste vide).

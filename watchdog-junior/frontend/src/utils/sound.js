@@ -1,8 +1,5 @@
 /**
  * Petit signal sonore généré avec la Web Audio API (pas de fichier audio à servir).
- *
- * Les navigateurs bloquent le son tant que l'utilisateur n'a pas interagi avec la
- * page : unlockSound() doit donc être appelée depuis un clic (bouton « son »).
  */
 let audioContext = null;
 

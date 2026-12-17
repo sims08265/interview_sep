@@ -9,7 +9,6 @@ const ifChecked = (stats, text) => (stats.total > 0 ? text : '—');
 
 /**
  * Page /stats : statistiques globales et par site, calculées par le backend
- * (GET /stats) sur tout l'historique.
  */
 export default function StatsView() {
   const [stats, setStats] = useState(null); // { global, monitors }

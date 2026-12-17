@@ -1,15 +1,7 @@
-# API Watchdog (Express + SQLite)
-#
-# node:24-slim : Node LTS sur Debian, image légère.
 FROM node:24-slim
 
 WORKDIR /app
 
-# Dépendances d'abord : cette couche reste en cache tant que package*.json
-# ne change pas, donc modifier le code ne relance pas l'installation.
-# --ignore-scripts : better-sqlite3 13 embarque ses binaires précompilés
-# (prebuilds/linux-x64.node) ; son script d'installation tenterait inutilement
-# une compilation (node-gyp, qui exige Python et un compilateur absents de l'image).
 COPY package*.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 

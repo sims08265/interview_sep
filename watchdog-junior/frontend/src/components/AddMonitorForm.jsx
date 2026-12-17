@@ -5,12 +5,6 @@ const MIN_INTERVAL_SEC = 10;
 
 /**
  * Formulaire d'ajout d'un site (nom, URL, fréquence de vérification).
- *
- * La validation côté client n'est là que pour le confort : la vraie validation
- * est celle du backend, dont le message d'erreur est affiché tel quel.
- * `noValidate` désactive les bulles natives du navigateur, pour que toutes les
- * erreurs (client et backend) s'affichent au même endroit.
- *
  * @param {{ onCreated?: (monitor: object) => void }} props
  */
 export default function AddMonitorForm({ onCreated }) {

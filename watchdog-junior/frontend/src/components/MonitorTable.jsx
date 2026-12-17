@@ -4,7 +4,6 @@ import { formatDateTime, formatMs } from '../utils/format';
 
 /**
  * Tableau des sites surveillés. Un clic sur une ligne ouvre l'historique du site.
- * Le nom est aussi un vrai lien, pour la navigation au clavier.
  * @param {{ monitors: Array<object> }} props
  */
 export default function MonitorTable({ monitors }) {

@@ -8,8 +8,6 @@ import { formatDateTime, formatMs, formatPct, summarizeLogs } from '../utils/for
 
 /**
  * Page /monitors/:id : historique des vérifications d'un site.
- * La `key` repart d'un état vierge si l'id de l'URL change
- * (sinon l'historique d'un autre site resterait affiché le temps du chargement).
  */
 export default function MonitorDetailView() {
   const { id } = useParams();

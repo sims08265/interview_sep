@@ -5,9 +5,7 @@ import MonitorDetailView from './views/MonitorDetailView';
 import StatsView from './views/StatsView';
 
 /**
- * Carte des routes, sans logique métier.
- * Toutes les pages sont des enfants de <Layout> : l'en-tête, la navigation,
- * le rafraîchissement et les alertes restent actifs quelle que soit la page.
+ * Carte des routes
  */
 export default function App() {
   return (

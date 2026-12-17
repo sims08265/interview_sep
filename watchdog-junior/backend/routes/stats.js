@@ -42,7 +42,6 @@ router.get('/', (_req, res) => {
     downtimeSec: sum('downtimeSec'),
     interruptions: sum('interruptions'),
     // Moyenne pondérée par le nombre de vérifications réussies de chaque site
-    // (un site vérifié plus souvent pèse davantage, comme dans uptimePct).
     avgResponseMs: upCount
       ? Math.round(
           perMonitor.reduce((acc, m) => acc + m.stats.avgResponseMs * m.stats.upCount, 0) / upCount

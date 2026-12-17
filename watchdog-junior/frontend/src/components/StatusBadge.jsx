@@ -5,8 +5,7 @@ const STATUSES = {
 };
 
 /**
- * Pastille de statut. Le texte accompagne toujours l'emoji :
- * la couleur seule ne suffit pas (daltonisme, lecteurs d'écran).
+ * Pastille de statut. 
  * @param {{ status: 'up' | 'down' | 'pending' }} props
  */
 export default function StatusBadge({ status }) {

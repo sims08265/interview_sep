@@ -1,6 +1,5 @@
 /**
  * Calcule les statistiques de disponibilité à partir d'une liste de logs.
- * Fonction pure (aucun accès base de données).
  *
  * @param {Array<{
  *   id?: number,
